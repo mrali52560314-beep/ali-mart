@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ali's Mart — everyday shopping, made simple.">
+<title>Ali's Mart | Online Shopping</title>
+<style>
+:root{--black:#111;--white:#fff;--muted:#777;--line:#e8e8e8;--soft:#f5f5f5}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--black);background:var(--white)}
+header{background:#111;color:#fff;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:5}
+.brand{font-size:23px;font-weight:900;letter-spacing:.5px}.brand span{color:#bbb}
+nav{display:flex;gap:20px;align-items:center}nav a{color:#fff;text-decoration:none;font-size:14px}
+.cart{border:1px solid #666;border-radius:30px;padding:9px 14px;background:#fff;color:#111;font-weight:700;cursor:pointer}
+.hero{padding:68px 6%;background:linear-gradient(110deg,#111 0%,#222 60%,#444 100%);color:#fff;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}
+.kicker{font-size:12px;letter-spacing:3px;color:#ccc;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:14px 0}.hero p{color:#ddd;max-width:520px;line-height:1.7}
+.cta{display:inline-block;background:#fff;color:#111;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:3px;margin-top:12px}
+.hero-art{border:1px solid #666;border-radius:50%;width:min(290px,70vw);aspect-ratio:1;margin:auto;display:grid;place-items:center;font-size:80px;background:radial-gradient(circle,#555,#191919 70%)}
+.wrap{padding:45px 6%;max-width:1250px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.section-head h2{font-size:29px;margin:0}.section-head p{color:var(--muted);margin:7px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid #ccc;background:#fff;padding:9px 14px;border-radius:30px;cursor:pointer}.filter.active{background:#111;color:#fff;border-color:#111}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.photo{height:185px;background:#f1f1f1;display:grid;place-items:center;font-size:58px}.info{padding:15px}.info h3{font-size:16px;margin:0 0 8px}.desc{font-size:13px;color:#777;min-height:32px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-weight:800}.add{border:0;background:#111;color:#fff;padding:10px 13px;border-radius:4px;cursor:pointer;font-weight:700}
+.note{font-size:12px;color:#777;margin-top:15px}.benefits{background:#f5f5f5;display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:25px 6%;text-align:center}.benefits strong{display:block;margin-bottom:5px}.benefits span{font-size:13px;color:#666}
+.contact{background:#111;color:#fff;padding:40px 6%;text-align:center}.contact p{color:#ccc}.contact a{color:#111;background:#fff;padding:12px 18px;display:inline-block;text-decoration:none;font-weight:800;border-radius:4px}
+footer{padding:20px 6%;text-align:center;font-size:12px;color:#777;border-top:1px solid #eee}
+.drawer{position:fixed;inset:0;background:#0008;display:none;z-index:10}.drawer.open{display:block}.panel{margin-left:auto;background:#fff;height:100%;width:min(420px,100%);padding:22px;overflow:auto}.panel-head{display:flex;justify-content:space-between;align-items:center}.close{font-size:25px;border:0;background:none;cursor:pointer}.cart-line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:14px 0}.qty button{border:1px solid #ccc;background:white;padding:3px 8px;cursor:pointer}.checkout{width:100%;padding:14px;background:#111;color:#fff;border:0;font-weight:800;margin-top:15px;cursor:pointer}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:520px){header{padding:13px 4%}.brand{font-size:19px}nav{gap:10px}nav a{font-size:12px}.hero{padding:48px 6%}.wrap{padding:35px 5%}.grid{gap:10px}.photo{height:140px}.info{padding:11px}.section-head{align-items:start;flex-direction:column}.benefits{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ALI'S <span>MART</span></div>
+  <nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#contact">Contact</a></nav>
+  <button class="cart" onclick="openCart()">Cart (<span id="count">0</span>)</button>
+</header>
+<section class="hero" id="home">
+  <div><div class="kicker">Welcome to Ali's Mart</div><h1>SHOP SMART.<br>LIVE BETTER.</h1>
+  <p>Discover useful everyday products in one place. Simple shopping, clear prices and easy ordering.</p>
+  <a class="cta" href="#shop">Explore Products</a></div>
+  <div class="hero-art">🛍️</div>
+</section>
+<main class="wrap" id="shop">
+  <div class="section-head"><div><h2>Featured Products</h2><p>Browse our sample collection.</p></div>
+  <div class="filters"><button class="filter active" onclick="filterProducts('All',this)">All</button><button class="filter" onclick="filterProducts('Home',this)">Home</button><button class="filter" onclick="filterProducts('Gadgets',this)">Gadgets</button><button class="filter" onclick="filterProducts('Accessories',this)">Accessories</button></div></div>
+  <div class="grid" id="products"></div>
+  <p class="note">Demo store: replace sample products, prices and images with your real business information before publishing.</p>
+</main>
+<section class="benefits"><div><strong>🛒 Easy Shopping</strong><span>Browse products with ease</span></div><div><strong>📦 Simple Ordering</strong><span>Add items to your cart</span></div><div><strong>💬 Direct Contact</strong><span>Ask us about a product</span></div></section>
+<section class="contact" id="contact"><h2>Need help?</h2><p>Contact Ali's Mart for product details and orders.</p><a href="https://wa.me/923314058007" onclick="return checkWhatsApp(event)">Chat on WhatsApp</a></section>
+<footer>© <span id="year"></span> Ali's Mart. All rights reserved.</footer>
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeCart()"><div class="panel"><div class="panel-head"><h2>Your Cart</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><h3 id="total">Total: Rs 0</h3><button class="checkout" onclick="checkout()">Order on WhatsApp</button><p class="note">WhatsApp orders are sent to Ali's Mart.</p></div></div>
+<script>
+const products=[
+{id:1,name:"Everyday Organizer",category:"Home",price:850,emoji:"🧺",desc:"A handy home storage essential."},
+{id:2,name:"LED Desk Lamp",category:"Gadgets",price:1450,emoji:"💡",desc:"A simple light for your desk."},
+{id:3,name:"Travel Bottle",category:"Accessories",price:650,emoji:"🧴",desc:"Useful for everyday journeys."},
+{id:4,name:"Wireless Earbuds",category:"Gadgets",price:2200,emoji:"🎧",desc:"Compact audio accessory."},
+{id:5,name:"Kitchen Set",category:"Home",price:1750,emoji:"🍽️",desc:"A practical kitchen collection."},
+{id:6,name:"Classic Wallet",category:"Accessories",price:990,emoji:"👛",desc:"A simple everyday accessory."},
+{id:7,name:"Phone Stand",category:"Gadgets",price:500,emoji:"📱",desc:"Keep your phone comfortably positioned."},
+{id:8,name:"Storage Basket",category:"Home",price:780,emoji:"🧺",desc:"Keep everyday items organized."}
+];
+let cart=[];
+const money=n=>"Rs "+n.toLocaleString("en-PK");
+function renderProducts(list=products){document.getElementById("products").innerHTML=list.map(p=>`<article class="card"><div class="photo">${p.emoji}</div><div class="info"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price-row"><span>${money(p.price)}</span><button class="add" onclick="add(${p.id})">Add +</button></div></div></article>`).join("")}
+function filterProducts(cat,btn){document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderProducts(cat==="All"?products:products.filter(p=>p.category===cat))}
+function add(id){const item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});updateCart()}
+function updateCart(){document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);const box=document.getElementById("cartItems");box.innerHTML=cart.length?cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-line"><div><b>${p.name}</b><br><small>${money(p.price)} × ${x.qty}</small></div><div class="qty"><button onclick="change(${x.id},-1)">−</button> ${x.qty} <button onclick="change(${x.id},1)">+</button></div></div>`}).join(""):"<p>Your cart is empty.</p>";document.getElementById("total").textContent="Total: "+money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0))}
+function change(id,n){const x=cart.find(y=>y.id===id);if(x){x.qty+=n;if(x.qty<=0)cart=cart.filter(y=>y.id!==id)}updateCart()}
+function openCart(){document.getElementById("drawer").classList.add("open")}
+function closeCart(){document.getElementById("drawer").classList.remove("open")}
+function checkWhatsApp(e){return true}
+function checkout(){if(!cart.length){alert("Your cart is empty.");return}const number="923314058007";let msg="Hello Ali's Mart, I want to order:%0A"+cart.map(x=>{const p=products.find(y=>y.id===x.id);return `${p.name} x ${x.qty} — ${money(p.price*x.qty)}`}).join("%0A");location.href="https://wa.me/"+number+"?text="+msg}
+document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
+</script>
+</body></html>
